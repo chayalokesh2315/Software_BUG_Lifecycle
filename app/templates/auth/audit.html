@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Audit Log - SBL System{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div><h3 class="mb-1">Audit Log</h3><p class="text-muted mb-0">Security-sensitive and lifecycle events</p></div>
+  <span class="badge bg-secondary">Page {{ page }}</span>
+</div>
+<div class="card sbl-card p-3">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle">
+      <thead><tr><th>Time</th><th>Actor</th><th>Entity</th><th>Action</th><th>Details</th></tr></thead>
+      <tbody>
+      {% for row in rows %}
+        <tr><td class="text-nowrap">{{ row['created_at'] }}</td><td>{{ row['actor_name'] or 'System / external verifier' }}</td>
+        <td>{{ row['entity_type'] }} #{{ row['entity_id'] or '—' }}</td><td>{{ row['action'] }}</td>
+        <td><code class="small text-wrap">{{ row['details'] or '—' }}</code></td></tr>
+      {% else %}<tr><td colspan="5" class="text-muted text-center py-4">No audit events recorded yet.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="d-flex justify-content-between">
+    {% if page > 1 %}<a class="btn btn-outline-secondary btn-sm" href="{{ url_for('auth.audit_log', page=page-1) }}">Previous</a>{% else %}<span></span>{% endif %}
+    {% if has_next %}<a class="btn btn-outline-secondary btn-sm" href="{{ url_for('auth.audit_log', page=page+1) }}">Next</a>{% endif %}
+  </div>
+</div>
+{% endblock %}

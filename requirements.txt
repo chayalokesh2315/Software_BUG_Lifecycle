@@ -1,0 +1,8 @@
+Flask>=3.0
+Werkzeug>=3.0
+
+PyMySQL>=1.1.1
+
+qrcode[pil]>=7.4
+Flask-WTF>=1.2.1
+python-dotenv>=1.0.1

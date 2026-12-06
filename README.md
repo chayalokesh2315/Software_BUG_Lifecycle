@@ -257,4 +257,5 @@ For backups, run `scripts/backup_mysql.sh` from the Docker Compose project direc
 
 When running behind a trusted reverse proxy, set `SBL_PROXY_HOPS` to the exact number of trusted proxy hops (commonly `1`) only after blocking direct untrusted access to Gunicorn. This makes HTTPS URL generation and source-IP rate limiting use the forwarded client metadata safely. Leave it at `0` for direct localhost development.
 #   S o f t w a r e _ B U G _ L i f e c y c l e  
+ #   S o f t w a r e _ B U G _ L i f e c y c l e  
  
